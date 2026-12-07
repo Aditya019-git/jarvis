@@ -1,0 +1,38 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local user uploads, H2 dev DB & runtime artifacts
+storage/
+data/
+jarvis-backend/storage/
+jarvis-backend/data/
+*.mv.db
+*.trace.db
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / Editor / Local helper scripts
+.idea/
+*.iml
+.vscode/
+make-git-commits.ps1
+
+# Java / Maven
+jarvis-backend/target/
+jarvis-backend/.mvn/
+*.class
+*.jar
+
+# Node / Frontend / Worker
+node_modules/
+dist/
+build/
+.vite/
+playwright-report/
+test-results/
+jarvis-worker/screenshots/
+.playwright-browsers/
