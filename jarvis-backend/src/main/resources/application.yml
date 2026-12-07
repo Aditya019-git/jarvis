@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: jarvis-backend
+  profiles:
+    default: dev
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 20MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+jarvis:
+  app-name: Jarvis
+  frontend-url: ${JARVIS_FRONTEND_URL:http://localhost:5173}
+  owner:
+    email: ${JARVIS_OWNER_EMAIL:}
+  security:
+    jwt-secret: ${JARVIS_JWT_SECRET:JarvisLocalDevelopmentJwtSecretKeyChangeInProductionAtLeast64BytesLong!!}
+    access-token-expiration-ms: 86400000
+    refresh-token-expiration-ms: 604800000
+    encryption-key: ${JARVIS_ENCRYPTION_KEY:JarvisDevAes256EncryptionKey32B!}
+  storage:
+    root: ${JARVIS_STORAGE_ROOT:./storage}
+    max-upload-bytes: 15728640
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    default-model: ${GEMINI_DEFAULT_MODEL:gemini-3.5-flash-lite}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    timeout-seconds: 45
+    max-retries: 2
+  gmail:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8080/api/email/accounts/gmail/callback}
+  whatsapp:
+    business-token: ${WHATSAPP_BUSINESS_TOKEN:}
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+  worker:
+    url: ${JARVIS_WORKER_URL:http://localhost:8090}
+    secret: ${JARVIS_WORKER_SECRET:jarvis-internal-worker-secret-change-me}
+    timeout-seconds: 60
+
+logging:
+  level:
+    com.jarvis: INFO
+    org.springframework.security: WARN

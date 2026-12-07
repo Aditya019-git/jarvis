@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:jarvis}}
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRES_USER:jarvis}
+    password: ${POSTGRES_PASSWORD:jarvis}
+  jpa:
+    hibernate:
+      ddl-auto: validate
