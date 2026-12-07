@@ -1,0 +1,69 @@
+databases:
+  - name: jarvis-postgres
+    plan: free
+    databaseName: jarvis
+    user: jarvis
+
+services:
+  - type: web
+    name: jarvis-worker
+    runtime: docker
+    rootDir: jarvis-worker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: JARVIS_WORKER_SECRET
+        sync: false
+
+  - type: web
+    name: jarvis-backend
+    runtime: docker
+    rootDir: jarvis-backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: jarvis-postgres
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: jarvis-postgres
+          property: port
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: jarvis-postgres
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: jarvis-postgres
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: jarvis-postgres
+          property: password
+      - key: JARVIS_JWT_SECRET
+        generateValue: true
+      - key: JARVIS_ENCRYPTION_KEY
+        generateValue: true
+      - key: JARVIS_OWNER_EMAIL
+        sync: false
+      - key: JARVIS_FRONTEND_URL
+        sync: false
+      - key: JARVIS_STORAGE_ROOT
+        value: /app/storage
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_DEFAULT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: JARVIS_WORKER_URL
+        fromService:
+          type: web
+          name: jarvis-worker
+          property: hostport
+      - key: JARVIS_WORKER_SECRET
+        sync: false

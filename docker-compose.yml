@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: jarvis-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jarvis}
+      POSTGRES_USER: ${POSTGRES_USER:-jarvis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jarvis_secret_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - jarvis_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jarvis}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: jarvis-redis
+    ports:
+      - "6379:6379"
+
+  jarvis-worker:
+    build: ./jarvis-worker
+    container_name: jarvis-worker
+    environment:
+      WORKER_PORT: 8090
+      JARVIS_WORKER_SECRET: ${JARVIS_WORKER_SECRET:-jarvis-internal-worker-secret-change-me}
+    ports:
+      - "8090:8090"
+
+  jarvis-backend:
+    build: ./jarvis-backend
+    container_name: jarvis-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      jarvis-worker:
+        condition: service_started
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-jarvis}
+      POSTGRES_USER: ${POSTGRES_USER:-jarvis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jarvis_secret_change_me}
+      JARVIS_JWT_SECRET: ${JARVIS_JWT_SECRET:-JarvisLocalDevelopmentJwtSecretKeyChangeInProductionAtLeast64BytesLong!!}
+      JARVIS_ENCRYPTION_KEY: ${JARVIS_ENCRYPTION_KEY:-JarvisDevAes256EncryptionKey32B!}
+      JARVIS_OWNER_EMAIL: ${JARVIS_OWNER_EMAIL:-}
+      JARVIS_STORAGE_ROOT: /app/storage
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_DEFAULT_MODEL: ${GEMINI_DEFAULT_MODEL:-gemini-3.5-flash-lite}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-http://localhost:8080/api/email/accounts/gmail/callback}
+      JARVIS_WORKER_URL: http://jarvis-worker:8090
+      JARVIS_WORKER_SECRET: ${JARVIS_WORKER_SECRET:-jarvis-internal-worker-secret-change-me}
+      JARVIS_FRONTEND_URL: ${JARVIS_FRONTEND_URL:-http://localhost:5173}
+    volumes:
+      - jarvis_storage:/app/storage
+    ports:
+      - "8080:8080"
+
+  jarvis-frontend:
+    build: ./jarvis-frontend
+    container_name: jarvis-frontend
+    depends_on:
+      - jarvis-backend
+    ports:
+      - "5173:80"
+
+volumes:
+  jarvis_pgdata:
+  jarvis_storage:
