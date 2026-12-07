@@ -20,6 +20,7 @@ Thumbs.db
 *.iml
 .vscode/
 make-git-commits.ps1
+migrate-local-to-cloud.ps1
 
 # Java / Maven
 jarvis-backend/target/
