@@ -10,7 +10,7 @@ services:
     runtime: docker
     rootDir: jarvis-worker
     dockerfilePath: ./Dockerfile
-    plan: starter
+    plan: free
     healthCheckPath: /health
     envVars:
       - key: JARVIS_WORKER_SECRET
