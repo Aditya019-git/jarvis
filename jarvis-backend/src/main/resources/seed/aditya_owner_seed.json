@@ -1,0 +1,198 @@
+{
+  "ownerEmail": "adityapande019@gmail.com",
+  "personal": {
+    "fullName": "Aditya Satish Pande",
+    "email": "adityapande019@gmail.com",
+    "currentCity": "Pune, Maharashtra",
+    "preferredLocations": "Pune, Bengaluru, Hyderabad, Remote",
+    "nationality": "Indian"
+  },
+  "education": [
+    {
+      "qualification": "Master of Computer Applications (MCA)",
+      "institution": "Dr. D. Y. Patil Pratishthan's Padmashri Dr. D. Y. Patil Institute of Master of Computer Application, Akurdi, Pune",
+      "fieldOfStudy": "Computer Applications",
+      "startYear": 2024,
+      "passingYear": 2026,
+      "gradeType": "CGPA",
+      "marksValue": "7.84/10",
+      "location": "Akurdi, Pune"
+    },
+    {
+      "qualification": "Bachelor's Degree – Computer Science (BCS)",
+      "institution": "Agasti Arts, Commerce and Dadasaheb Rupwate Science College, Akole",
+      "fieldOfStudy": "Computer Science",
+      "startYear": 2021,
+      "passingYear": 2024,
+      "gradeType": "CGPA",
+      "marksValue": "8.73/10",
+      "location": "Akole",
+      "achievements": "Grade: A+"
+    }
+  ],
+  "profiles": [
+    {
+      "profileName": "Java Developer",
+      "roleType": "Java Developer",
+      "experienceCategory": "FRESHER",
+      "headline": "MCA Graduate & Java Backend Developer (Spring Boot, Hibernate, REST APIs, React.js)",
+      "summary": "MCA graduate with a Computer Science background and internship experience as a Java Developer. Skilled in Java, Spring Boot, Hibernate, JPA, JDBC, REST APIs, SQL, PostgreSQL, MySQL, and React.js. Experienced in developing backend services, designing relational databases, integrating frontend and backend applications, and testing REST APIs. Project experience includes enterprise warehouse management, pharmacy inventory management, and a distributed AI-powered banking platform.",
+      "certifications": "Programming in Java – NPTEL, IIT Kharagpur (Elite + Gold Medal, Score: 91%) | Data Structures and Algorithms Using Java – IIT Kharagpur | Intro to Git and GitHub – Google | SQL Certification Course: Basic to Advance – Geekster | Internship Certificate – Infotact Solutions",
+      "preferredLocations": "Pune, Bengaluru, Hyderabad, Remote",
+      "workModePreference": "HYBRID",
+      "contactEmail": "adityapande019@gmail.com",
+      "linkedinUrl": "https://www.linkedin.com/in/aditya-pande-031527447/",
+      "githubUrl": "https://github.com/Aditya019-git",
+      "portfolioUrl": "https://portfolio-mocha-omega.vercel.app/",
+      "totalExperienceMonths": 4,
+      "defaultProfile": true,
+      "skills": [
+        { "skillName": "Java (17/21)", "proficiency": "ADVANCED", "yearsOfExperience": 1.0 },
+        { "skillName": "Core Java", "proficiency": "ADVANCED", "yearsOfExperience": 1.0 },
+        { "skillName": "Spring Boot", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Spring MVC", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Spring Data JPA", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Hibernate", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Spring Security", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "REST APIs", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Microservices", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "JDBC", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Servlets", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "JSP", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "SQL", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "PostgreSQL", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "MySQL", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "MongoDB", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Redis", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "React.js", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "JavaScript", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "HTML5", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "CSS3", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "Axios", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Apache Kafka", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Spring AI", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Llama", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "RAG", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "AI Agents", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "MCP", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Docker", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Kubernetes", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Git", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "GitHub", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "Maven", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Postman", "proficiency": "INTERMEDIATE", "yearsOfExperience": 0.5 },
+        { "skillName": "Python (Basics)", "proficiency": "BEGINNER", "yearsOfExperience": 0.5 }
+      ],
+      "experiences": [
+        {
+          "recordType": "INTERNSHIP",
+          "organization": "Infotact Solutions",
+          "designationOrRole": "Java Developer Intern (Associate L1)",
+          "location": "Pune, Maharashtra (Remote)",
+          "startDate": "2026-02-01",
+          "endDate": "2026-05-31",
+          "currentlyWorking": false,
+          "technologies": "Java 17, OOP, JDBC, Hibernate, JPA, RESTful APIs, React.js, Axios, SQL, Postman, Git, GitHub",
+          "responsibilities": "Developed and maintained 15+ enterprise backend web services using Core Java (Java 17), OOP principles, JDBC, and RESTful APIs. Designed normalized relational database schemas and optimized SQL queries using Hibernate and JPA. Developed 10+ responsive frontend views using React.js and integrated backend REST APIs using Axios. Implemented centralized exception handling and request validation. Executed 50+ end-to-end API test cases using Postman. Collaborated in Agile development workflows, participated in peer code reviews, and managed version control using Git and GitHub."
+        }
+      ],
+      "projects": [
+        {
+          "title": "Enterprise Warehouse Management System (WMS)",
+          "role": "Java Backend Developer",
+          "technologies": "Java 21, Spring Boot 3, PostgreSQL, Hibernate/JPA, REST APIs, Maven",
+          "description": "Developed an enterprise warehouse management application to support warehouse operations and inventory-related processes. Built backend services using Java and Spring Boot with a structured application architecture, implemented REST APIs for business operations, and integrated PostgreSQL for relational data management. Focused on database consistency, transaction management, and efficient data access."
+        },
+        {
+          "title": "Pharmacy Inventory & Expiry Management System",
+          "role": "Java Developer",
+          "technologies": "Java, Java Servlets, JSP, JDBC, MySQL, HTML, CSS, JavaScript",
+          "description": "Developed a medicine inventory management application to manage pharmacy stock and monitor medicine expiry information. Implemented backend functionality using Java Servlets and JDBC, with MySQL for database management. The system manages medicine records, inventory details, and expiry dates to support efficient pharmacy operations."
+        },
+        {
+          "title": "FinBotX – Distributed AI Banking Platform",
+          "role": "Java Microservices & AI Developer",
+          "technologies": "Java 21, Spring Boot 3.4, Spring AI, Apache Kafka, PostgreSQL, Redis, Spring Security, JWT, BCrypt, Docker, Kubernetes, Llama, RAG",
+          "description": "Developed a distributed, AI-powered banking platform using Java 21 and Spring Boot with a microservices-based architecture consisting of four services: Account, Transfer, Authentication, and Notification. Implemented event-driven communication using Apache Kafka and integrated an AI banking assistant using Llama, Spring AI, function calling, and RAG. Added Spring Security, JWT, BCrypt, Redis for OTP management, Docker containerization, and Kubernetes orchestration."
+        }
+      ]
+    },
+    {
+      "profileName": "Fullstack Java Developer",
+      "roleType": "Fullstack Java Developer",
+      "experienceCategory": "EXPERIENCED",
+      "headline": "Java Full Stack Developer (Java 17/21, Spring Boot, React.js, Microservices, Kafka)",
+      "summary": "Java Full Stack Developer with experience in developing enterprise applications using Java, Spring Boot, Spring MVC, React.js, REST APIs, Hibernate, and relational databases. Skilled in backend service development, microservices, event-driven architecture with Apache Kafka, database design, API integration, and application debugging. Project experience includes a Global Retail Order & Inventory Management Platform and FinBotX, a distributed AI-powered banking platform.",
+      "certifications": "Programming in Java – NPTEL, IIT Kharagpur (Elite + Gold Medal, Score: 91%) | Data Structures and Algorithms Using Java – IIT Kharagpur | Intro to Git and GitHub – Google | SQL Certification Course: Basic to Advance – Geekster | Internship Certificate – Infotact Solutions",
+      "preferredLocations": "Pune, Bengaluru, Hyderabad",
+      "workModePreference": "ONSITE",
+      "contactEmail": "adityapande0305@gmail.com",
+      "linkedinUrl": "https://www.linkedin.com/in/aditya-pande-0a0b7134a",
+      "githubUrl": "https://github.com/Aditya019-git",
+      "portfolioUrl": null,
+      "totalExperienceMonths": 30,
+      "defaultProfile": false,
+      "skills": [
+        { "skillName": "Java 17", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Java 21", "proficiency": "ADVANCED", "yearsOfExperience": 2.0 },
+        { "skillName": "Spring Boot", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Spring MVC", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Spring Data JPA", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Hibernate", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "REST APIs", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Microservices", "proficiency": "INTERMEDIATE", "yearsOfExperience": 2.0 },
+        { "skillName": "React.js", "proficiency": "INTERMEDIATE", "yearsOfExperience": 2.5 },
+        { "skillName": "JavaScript", "proficiency": "INTERMEDIATE", "yearsOfExperience": 2.5 },
+        { "skillName": "HTML5", "proficiency": "INTERMEDIATE", "yearsOfExperience": 2.5 },
+        { "skillName": "CSS3", "proficiency": "INTERMEDIATE", "yearsOfExperience": 2.5 },
+        { "skillName": "Axios", "proficiency": "INTERMEDIATE", "yearsOfExperience": 2.0 },
+        { "skillName": "PostgreSQL", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "MySQL", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "JDBC", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "JPQL", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "SQL", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Apache Kafka", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.5 },
+        { "skillName": "Spring AI", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "Redis", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.5 },
+        { "skillName": "Spring Security", "proficiency": "ADVANCED", "yearsOfExperience": 2.0 },
+        { "skillName": "JWT", "proficiency": "ADVANCED", "yearsOfExperience": 2.0 },
+        { "skillName": "BCrypt", "proficiency": "INTERMEDIATE", "yearsOfExperience": 2.0 },
+        { "skillName": "Docker", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.5 },
+        { "skillName": "Kubernetes", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "Llama", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "RAG", "proficiency": "INTERMEDIATE", "yearsOfExperience": 1.0 },
+        { "skillName": "Maven", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Git", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "GitHub", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 },
+        { "skillName": "Postman", "proficiency": "ADVANCED", "yearsOfExperience": 2.5 }
+      ],
+      "experiences": [
+        {
+          "recordType": "EMPLOYMENT",
+          "organization": "Cognizant",
+          "designationOrRole": "Java Fullstack Developer",
+          "location": "Pune, Maharashtra (On-site)",
+          "startDate": "2024-01-01",
+          "endDate": null,
+          "currentlyWorking": true,
+          "technologies": "Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, REST APIs, React.js, JavaScript, HTML5, CSS3, Axios, PostgreSQL, MySQL, JDBC, JPQL, Maven, Git, Postman",
+          "responsibilities": "Develop and maintain enterprise applications using Java, Spring Boot, Spring MVC, React.js, and REST APIs. Design and implement backend services using Java 17, Spring Boot, Spring Data JPA, and Hibernate. Develop RESTful APIs for business workflows, CRUD operations, data processing, and application integrations. Build reusable and responsive frontend components using React.js, JavaScript, HTML5, and CSS3, integrating with Spring Boot REST APIs using Axios and JSON. Implement database operations using PostgreSQL, MySQL, JPA, Hibernate, JDBC, and JPQL; design entities, repositories, services, controllers, DTOs, validation, and exception handling. Perform debugging, defect analysis, and SQL query optimization across full-stack layers."
+        }
+      ],
+      "projects": [
+        {
+          "title": "Global Retail Order & Inventory Management Platform",
+          "role": "Java Full Stack Developer",
+          "technologies": "Java 17, Spring Boot, Spring MVC, Hibernate, Spring Data JPA, REST APIs, React.js, JavaScript, PostgreSQL, MySQL, Maven, Git, Postman",
+          "description": "Enterprise retail application supporting product management, inventory monitoring, customer management, order processing, and operational workflows. Developed REST APIs for products, customers, inventory, and orders; implemented business logic with Spring Boot, JPA, and Hibernate; designed relational PostgreSQL/MySQL schemas; built React.js components and dashboards with CRUD, search, filtering, and pagination; wrote SQL/JPQL queries, validation, exception handling, Postman tests, and supported Agile sprint delivery."
+        },
+        {
+          "title": "FinBotX – Distributed AI Banking Platform",
+          "role": "Java Full Stack & Microservices Developer",
+          "technologies": "Java 21, Spring Boot 3.4, Spring AI, Apache Kafka, PostgreSQL, Redis, Spring Security, JWT, BCrypt, Docker, Kubernetes, Llama, RAG",
+          "description": "Developed a distributed, AI-powered banking platform using Java 21 and Spring Boot with a microservices-based architecture consisting of four services: Account, Transfer, Authentication, and Notification. Implemented event-driven communication using Apache Kafka, integrated an AI banking assistant using Llama, Spring AI, function calling, and RAG, implemented Spring Security/JWT/BCrypt authentication, integrated Redis for OTP and temporary storage, and deployed with Docker and Kubernetes."
+        }
+      ]
+    }
+  ]
+}

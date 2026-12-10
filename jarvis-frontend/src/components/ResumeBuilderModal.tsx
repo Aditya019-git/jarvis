@@ -8,9 +8,11 @@ import {
   CheckCircle2,
   AlertTriangle,
   Wand2,
+  Plus,
+  FolderGit2,
 } from "lucide-react";
 import { apiRequest } from "../api/client";
-import { DocumentVariant, JarvisDocument, JobRecord } from "../types";
+import { DocumentVariant, JarvisDocument, JobRecord, ProfessionalProfile, UserProjectRecord } from "../types";
 
 interface ResumeBuilderModalProps {
   isOpen: boolean;
@@ -52,6 +54,11 @@ export const ResumeBuilderModal: React.FC<ResumeBuilderModalProps> = ({
   const [jobDescription, setJobDescription] = useState("");
   const [customInstructions, setCustomInstructions] = useState("");
   const [showJdInputs, setShowJdInputs] = useState(false);
+  const [showProjectsSkills, setShowProjectsSkills] = useState(false);
+  const [projects, setProjects] = useState<UserProjectRecord[]>([]);
+  const [selectedProjectIds, setSelectedProjectIds] = useState<string[]>([]);
+  const [curatedSkills, setCuratedSkills] = useState<string[]>([]);
+  const [newSkillText, setNewSkillText] = useState("");
 
   const [generated, setGenerated] = useState<GeneratedResumePayload | null>(null);
   const [editableHtml, setEditableHtml] = useState("");
@@ -75,7 +82,18 @@ export const ResumeBuilderModal: React.FC<ResumeBuilderModalProps> = ({
     } else {
       setShowJdInputs(true);
     }
-  }, [isOpen, selectedJob]);
+    apiRequest<UserProjectRecord[]>("/api/me/projects")
+      .then((list) => {
+        setProjects(list);
+        if (list.length > 0) setSelectedProjectIds(list.slice(0, 3).map((p) => p.id));
+      })
+      .catch(() => {});
+    if (profileId) {
+      apiRequest<ProfessionalProfile>(`/api/profiles/${profileId}`)
+        .then((prof) => setCuratedSkills(prof.skills.map((s) => s.skillName).filter(Boolean)))
+        .catch(() => {});
+    }
+  }, [isOpen, selectedJob, profileId]);
 
   if (!isOpen) return null;
 
@@ -104,6 +122,8 @@ export const ResumeBuilderModal: React.FC<ResumeBuilderModalProps> = ({
           jobDescription: jobDescription || null,
           customInstructions: customInstructions || null,
           includePortfolio,
+          projectIds: selectedProjectIds,
+          selectedSkills: curatedSkills,
         }),
       });
       setGenerated(res);
@@ -189,14 +209,119 @@ export const ResumeBuilderModal: React.FC<ResumeBuilderModalProps> = ({
                   {companyName ? ` @ ${companyName}` : ""}
                 </strong>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowJdInputs(!showJdInputs)}
-                className="text-xs text-cyan-400 hover:underline font-medium"
-              >
-                {showJdInputs ? "Hide JD Details" : "Edit / Paste JD Details"}
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowProjectsSkills(!showProjectsSkills)}
+                  className="text-xs text-violet-300 hover:underline font-medium"
+                >
+                  {showProjectsSkills
+                    ? "Hide Projects & Skills"
+                    : `Projects (${selectedProjectIds.length}) & Skills (${curatedSkills.length})`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowJdInputs(!showJdInputs)}
+                  className="text-xs text-cyan-400 hover:underline font-medium"
+                >
+                  {showJdInputs ? "Hide JD Details" : "Edit / Paste JD Details"}
+                </button>
+              </div>
             </div>
+
+            {showProjectsSkills && (
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-3 text-xs">
+                {projects.length > 0 && (
+                  <div className="space-y-1.5">
+                    <p className="text-[11px] font-semibold text-slate-300 flex items-center gap-1">
+                      <FolderGit2 className="w-3.5 h-3.5 text-cyan-400" /> Include Projects from Projects Bank (AI auto-condenses for JD):
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {projects.map((p) => {
+                        const sel = selectedProjectIds.includes(p.id);
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() =>
+                              setSelectedProjectIds((prev) =>
+                                prev.includes(p.id) ? prev.filter((x) => x !== p.id) : [...prev, p.id]
+                              )
+                            }
+                            className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium ${
+                              sel
+                                ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-200"
+                                : "bg-slate-950 border-slate-700 text-slate-400"
+                            }`}
+                          >
+                            {sel ? "✓ " : "+ "}
+                            {p.title}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-semibold text-slate-300">Edit Skills (click × to remove or add JD skills):</p>
+                  <div className="flex flex-wrap gap-1">
+                    {curatedSkills.map((sk) => (
+                      <span
+                        key={sk}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-950 border border-slate-700 text-slate-200 text-[11px]"
+                      >
+                        {sk}
+                        <button
+                          type="button"
+                          onClick={() => setCuratedSkills((prev) => prev.filter((x) => x !== sk))}
+                          className="text-slate-400 hover:text-rose-400"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex gap-1.5">
+                    <input
+                      value={newSkillText}
+                      onChange={(e) => setNewSkillText(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          const parts = newSkillText.split(",").map((s) => s.trim()).filter(Boolean);
+                          if (parts.length > 0) {
+                            setCuratedSkills((prev) => [
+                              ...prev,
+                              ...parts.filter((p) => !prev.some((x) => x.toLowerCase() === p.toLowerCase())),
+                            ]);
+                            setNewSkillText("");
+                          }
+                        }
+                      }}
+                      placeholder="Add JD skill(s) (comma-separated) and press Enter"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-[11px]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const parts = newSkillText.split(",").map((s) => s.trim()).filter(Boolean);
+                        if (parts.length > 0) {
+                          setCuratedSkills((prev) => [
+                            ...prev,
+                            ...parts.filter((p) => !prev.some((x) => x.toLowerCase() === p.toLowerCase())),
+                          ]);
+                          setNewSkillText("");
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-semibold"
+                    >
+                      <Plus className="w-3 h-3" /> Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {showJdInputs && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-1">

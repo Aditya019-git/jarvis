@@ -16,6 +16,8 @@ import com.jarvis.profile.PersonalDetails;
 import com.jarvis.profile.PersonalProfileService;
 import com.jarvis.profile.ProfessionalProfile;
 import com.jarvis.profile.ProfessionalProfileService;
+import com.jarvis.profile.UserProject;
+import com.jarvis.profile.UserProjectService;
 import jakarta.validation.constraints.NotBlank;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -52,6 +54,7 @@ public class ResumeBuilderService {
     private final JobRepository jobRepository;
     private final PersonalProfileService personalProfileService;
     private final ProfessionalProfileService professionalProfileService;
+    private final UserProjectService userProjectService;
     private final AiOrchestrationService aiOrchestration;
     private final PlaywrightWorkerClient workerClient;
     private final RateLimiterService rateLimiter;
@@ -67,6 +70,7 @@ public class ResumeBuilderService {
             JobRepository jobRepository,
             PersonalProfileService personalProfileService,
             ProfessionalProfileService professionalProfileService,
+            UserProjectService userProjectService,
             AiOrchestrationService aiOrchestration,
             PlaywrightWorkerClient workerClient,
             RateLimiterService rateLimiter,
@@ -80,6 +84,7 @@ public class ResumeBuilderService {
         this.jobRepository = jobRepository;
         this.personalProfileService = personalProfileService;
         this.professionalProfileService = professionalProfileService;
+        this.userProjectService = userProjectService;
         this.aiOrchestration = aiOrchestration;
         this.workerClient = workerClient;
         this.rateLimiter = rateLimiter;
@@ -118,13 +123,22 @@ public class ResumeBuilderService {
         String requiredSkills = firstNonBlank(req.skillsRequired(), job != null ? job.getSkillsRequired() : null, "");
         String jobDescription = firstNonBlank(req.jobDescription(), job != null ? job.getJobDescription() : null, "");
 
-        if (jobDescription.isBlank() && requiredSkills.isBlank() && (req.customInstructions() == null || req.customInstructions().isBlank())) {
-            throw ApiException.badRequest("Select a Target Job or paste a Job Description / Required Skills to tailor your resume.");
+        List<UserProject> selectedProjects = userProjectService.getProjectsByIds(userId, req.projectIds());
+        List<String> curatedSkills = req.selectedSkills() != null
+                ? req.selectedSkills().stream().filter(s -> s != null && !s.isBlank()).map(String::trim).distinct().toList()
+                : List.of();
+
+        if (jobDescription.isBlank()
+                && requiredSkills.isBlank()
+                && (req.customInstructions() == null || req.customInstructions().isBlank())
+                && selectedProjects.isEmpty()
+                && curatedSkills.isEmpty()) {
+            throw ApiException.badRequest("Select a Target Job, paste a JD / Required Skills, or choose Projects / Skills to build your custom resume.");
         }
 
         boolean includePortfolio = req.includePortfolio() == null || req.includePortfolio();
         AiSchedulerService.AiExecutionOutcome outcome = aiOrchestration.tailorResumeForJob(
-                userId, role, pd, profile, education,
+                userId, role, pd, profile, education, selectedProjects, curatedSkills,
                 originalText, pageOnePng,
                 companyName, jobTitle, requiredSkills, jobDescription,
                 req.customInstructions(), includePortfolio);
@@ -387,7 +401,9 @@ public class ResumeBuilderService {
             String skillsRequired,
             String jobDescription,
             String customInstructions,
-            Boolean includePortfolio
+            Boolean includePortfolio,
+            List<String> projectIds,
+            List<String> selectedSkills
     ) {}
 
     public record SaveTailoredResumeRequest(

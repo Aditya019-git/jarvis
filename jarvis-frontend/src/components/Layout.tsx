@@ -15,6 +15,7 @@ import {
   X,
   Sun,
   Moon,
+  Wand2,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
@@ -31,6 +32,7 @@ export const Layout: React.FC = () => {
     { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
     { to: "/profile-data", label: "Personal & Career", icon: UserCircle },
     { to: "/profiles", label: "Role Profiles", icon: Briefcase },
+    { to: "/resume-builder", label: "Resume Builder", icon: Wand2 },
     { to: "/documents", label: "Document Vault", icon: FileText },
     { to: "/jobs", label: "Job Intake & AI", icon: ScanSearch },
     { to: "/apply", label: "Apply Studio", icon: Send },

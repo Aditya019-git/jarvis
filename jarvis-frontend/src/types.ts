@@ -297,3 +297,17 @@ export interface AttachmentInfo {
   primary: boolean;
   downloadPath: string;
 }
+
+export interface UserProjectRecord {
+  id: string;
+  title: string;
+  role?: string;
+  duration?: string;
+  technologies?: string;
+  githubUrl?: string;
+  liveUrl?: string;
+  detailedDescription?: string;
+  highlights?: string;
+  createdAt: string;
+  updatedAt: string;
+}

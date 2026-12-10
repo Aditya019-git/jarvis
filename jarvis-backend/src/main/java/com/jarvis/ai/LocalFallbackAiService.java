@@ -546,6 +546,8 @@ public class LocalFallbackAiService {
             PersonalDetails pd,
             ProfessionalProfile profile,
             List<EducationRecord> education,
+            List<UserProject> selectedProjects,
+            List<String> curatedSkills,
             String originalResumeText,
             String companyName,
             String jobTitle,
@@ -557,9 +559,13 @@ public class LocalFallbackAiService {
                 + (jobDescription == null ? "" : jobDescription)).toLowerCase(Locale.ROOT);
         String origLower = (originalResumeText == null ? "" : originalResumeText).toLowerCase(Locale.ROOT);
 
-        List<String> profileSkills = profile != null
+        boolean hasCuratedSkills = curatedSkills != null && !curatedSkills.isEmpty();
+        List<String> baseSkills = hasCuratedSkills
+                ? curatedSkills.stream().filter(s -> s != null && !s.isBlank()).map(String::trim).distinct().toList()
+                : (profile != null
                 ? profile.getSkills().stream().map(ProfileSkill::getSkillName).toList()
-                : List.of();
+                : List.of());
+
         List<String> jdSkills = new ArrayList<>();
         if (requiredSkillsCsv != null && !requiredSkillsCsv.isBlank()) {
             for (String s : requiredSkillsCsv.split(",")) {
@@ -577,15 +583,20 @@ public class LocalFallbackAiService {
         List<String> missingKeywords = new ArrayList<>();
         for (String skill : jdSkills) {
             String sl = skill.toLowerCase(Locale.ROOT);
-            boolean hasSkill = origLower.contains(sl)
-                    || profileSkills.stream().anyMatch(ps -> ps.equalsIgnoreCase(skill));
+            boolean hasSkill = baseSkills.stream().anyMatch(ps -> ps.equalsIgnoreCase(skill))
+                    || (!hasCuratedSkills && origLower.contains(sl));
             if (hasSkill) matchedKeywords.add(skill);
             else missingKeywords.add(skill);
         }
 
-        // Prioritize JD-matched skills first
-        LinkedHashSet<String> orderedSkills = new LinkedHashSet<>(matchedKeywords);
-        orderedSkills.addAll(profileSkills);
+        // Prioritize JD-matched skills first while respecting user's curated skill list
+        LinkedHashSet<String> orderedSkills = new LinkedHashSet<>();
+        for (String s : baseSkills) {
+            if (matchedKeywords.stream().anyMatch(mk -> mk.equalsIgnoreCase(s))) {
+                orderedSkills.add(s);
+            }
+        }
+        orderedSkills.addAll(baseSkills);
 
         String contactEmail = firstNonBlank(profile != null ? profile.getContactEmail() : null, pd.getEmail());
         String linkedin = firstNonBlank(profile != null ? profile.getLinkedinUrl() : null, pd.getLinkedinUrl());
@@ -653,7 +664,26 @@ public class LocalFallbackAiService {
             }
         }
 
-        if (profile != null && profile.getProjects() != null && !profile.getProjects().isEmpty()) {
+        if (selectedProjects != null && !selectedProjects.isEmpty()) {
+            html.append("<h2>Key Projects</h2>");
+            for (UserProject proj : selectedProjects) {
+                String meta = proj.getTechnologies() != null ? proj.getTechnologies() : "";
+                if (proj.getDuration() != null && !proj.getDuration().isBlank()) {
+                    meta = meta.isBlank() ? proj.getDuration() : meta + " | " + proj.getDuration();
+                }
+                html.append("<div class=\"item-head\"><span>").append(escHtml(proj.getTitle()))
+                        .append(proj.getRole() != null && !proj.getRole().isBlank() ? " (" + escHtml(proj.getRole()) + ")" : "")
+                        .append("</span><span>").append(escHtml(meta)).append("</span></div>");
+                List<String> bullets = condenseProjectBullets(proj.getDetailedDescription(), proj.getHighlights(), jdSkills);
+                if (!bullets.isEmpty()) {
+                    html.append("<ul>");
+                    for (String b : bullets) {
+                        html.append("<li>").append(escHtml(b)).append("</li>");
+                    }
+                    html.append("</ul>");
+                }
+            }
+        } else if (profile != null && profile.getProjects() != null && !profile.getProjects().isEmpty()) {
             html.append("<h2>Key Projects</h2>");
             for (ProfileProject proj : profile.getProjects()) {
                 html.append("<div class=\"item-head\"><span>").append(escHtml(proj.getTitle())).append("</span>")
@@ -704,6 +734,36 @@ public class LocalFallbackAiService {
         notes.add("Preserved truthful verified profile & education data without fabricating employers or degrees.");
         out.put("resumeHtml", html.toString());
         return out;
+    }
+
+    private List<String> condenseProjectBullets(String description, String highlights, List<String> jdSkills) {
+        List<String> candidates = new ArrayList<>();
+        String combined = ((highlights != null ? highlights : "") + "\n" + (description != null ? description : "")).trim();
+        if (combined.isBlank()) return candidates;
+        for (String line : combined.split("\\r?\\n|(?<=\\.)\\s+")) {
+            String clean = line.replaceFirst("^[•\\-*\\d.)]+\\s*", "").trim();
+            if (clean.length() >= 15) {
+                if (clean.length() > 190) clean = clean.substring(0, 187).trim() + "...";
+                candidates.add(clean);
+            }
+        }
+        // Rank JD-relevant sentences first and keep top 3 concise bullets
+        candidates.sort((a, b) -> {
+            int sa = scoreLineForJd(a, jdSkills);
+            int sb = scoreLineForJd(b, jdSkills);
+            return Integer.compare(sb, sa);
+        });
+        return candidates.stream().distinct().limit(3).toList();
+    }
+
+    private int scoreLineForJd(String line, List<String> jdSkills) {
+        if (jdSkills == null || jdSkills.isEmpty()) return 0;
+        String lower = line.toLowerCase(Locale.ROOT);
+        int score = 0;
+        for (String k : jdSkills) {
+            if (lower.contains(k.toLowerCase(Locale.ROOT))) score++;
+        }
+        return score;
     }
 
     private String escHtml(String s) {

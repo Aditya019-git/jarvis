@@ -42,6 +42,24 @@ public class SecurityConfig {
                 .headers(h -> h.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/assets/**",
+                                "/jarvis-icon.svg",
+                                "/manifest.webmanifest",
+                                "/favicon.ico",
+                                "/auth",
+                                "/profile-data",
+                                "/profiles",
+                                "/resume-builder",
+                                "/documents",
+                                "/jobs",
+                                "/apply",
+                                "/applications",
+                                "/applications/**",
+                                "/admin"
+                        ).permitAll()
                         .requestMatchers(
                                 "/api/auth/register",
                                 "/api/auth/login",

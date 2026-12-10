@@ -1,0 +1,17 @@
+{
+  "name": "Jarvis — AI Job Apply Agent",
+  "short_name": "Jarvis",
+  "description": "AI Job Application, Resume Builder, and Inbox Intelligence Agent",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "/jarvis-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

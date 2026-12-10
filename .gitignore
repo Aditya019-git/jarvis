@@ -12,6 +12,7 @@ jarvis-backend/data/
 *.mv.db
 *.trace.db
 *.log
+logs/
 .DS_Store
 Thumbs.db
 
